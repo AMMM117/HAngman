@@ -29,9 +29,23 @@ let updatePage = function(){
     let clue = document.getElementById("clue");
     clue.textContent = clueString;
 
-    let guessArea = document.
-    getElementById("guesses");
-    guessArea.textContent = "Guesses: "+guesses;
+    let guessArea = document.getElementById("guesses");
+
+let solved = true;
+
+for (let i = 0; i < word.length; i++) {
+    if (guesses.indexOf(word.charAt(i)) < 0) {
+        solved = false;
+    }
+}
+if (word == "") {  guessArea.textContent = "Guesses: ";
+}
+else if (solved) { guessArea.textContent = "Guesses: " + guesses + "   You win!";
+}
+else if (guessCount == 0) { guessArea.textContent = "Guesses: " + guesses + "   You lose! Word was: " + word;
+}
+else { guessArea.textContent = "Guesses: " + guesses;
+}
 
     let image = document
     .getElementById("hangmanpic");
@@ -46,10 +60,26 @@ let guessLetter = function(){
         input.value = "";
         return;
     }
+     if (guesses.indexOf(letter) >= 0) {
+        input.value = "";
+        return;
+    }
+    let solved = true;
+
+for (let i = 0; i < word.length; i++) {
+    if (guesses.indexOf(word.charAt(i)) < 0) {
+        solved = false;
+    }
+}
+
+if (guessCount == 0 || solved) {
+    input.value = "";
+    return;
+}
     if(word.indexOf(letter) < 0){
         guessCount--;
     }
     guesses+=letter;
-    input.value = ""; //Guess box is cleared after every guess
+    input.value = ""; 
     updatePage();
 }
