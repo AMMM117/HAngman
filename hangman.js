@@ -1,12 +1,12 @@
 const POSSIBLE_WORDS = ["obdurate", "verisimilitude",
      "defenestrate", "obsequious", "dissonant", "toady", "idempotent"];
 var word = "";
-var guesses = ""; //this will be all the guesses
+var guesses = ""; 
 var guessCount;
 const MAX_GUESSES = 6;
 
 let newGame = function(){
-    //Pick a random word
+    
     guessCount = MAX_GUESSES;
     let randomIndex = parseInt(Math.random()
     * POSSIBLE_WORDS.length);
@@ -29,18 +29,18 @@ let updatePage = function(){
     let clue = document.getElementById("clue");
     clue.textContent = clueString;
 
-    let guessArea = document.getElementById("guesses");
+    let guessArea = document.getElementById("guesses"); //step 4
 
-let solved = true;
+let solved = true; //step 5
 
 for (let i = 0; i < word.length; i++) {
     if (guesses.indexOf(word.charAt(i)) < 0) {
         solved = false;
     }
 }
-if (word == "") {  guessArea.textContent = "Guesses: ";
-}
-else if (solved) { guessArea.textContent = "Guesses: " + guesses + "   You win!";
+
+
+ if (solved) { guessArea.textContent = "Guesses: " + guesses + "   You win!";
 }
 else if (guessCount == 0) { guessArea.textContent = "Guesses: " + guesses + "   You lose! Word was: " + word;
 }
@@ -56,15 +56,15 @@ let guessLetter = function(){
     let input = document.getElementById("guess");
     let letter = input.value;
     letter = letter.toLowerCase();
-     if (word == "") {
+     if (word == "") { //Step 2
         input.value = "";
         return;
     }
-     if (guesses.indexOf(letter) >= 0) {
+     if (guesses.indexOf(letter) >= 0) { //step 3
         input.value = "";
         return;
     }
-    let solved = true;
+    let solved = true; //step 4
 
 for (let i = 0; i < word.length; i++) {
     if (guesses.indexOf(word.charAt(i)) < 0) {
